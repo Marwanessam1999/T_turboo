@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>T_Turboo</title>
+<meta name="claude:search" content="متجر عربي لإكسسوارات العربيات باسم T_Turboo: سبويلرات ومرايات وكفرات مرايات. فيه بحث وفلترة وسلة وصفحة طلب، بتصميم غامق رياضي. An Arabic car accessories online shop with sample prices.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0f12;--card:#181a20;--line:#2a2d36;--tx:#f2f2ee;--mu:#9a9daa;--ac:#ff5a1f}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:16px/1.6 Cairo,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+button{cursor:pointer}.pr{background:var(--ac);border-color:var(--ac);color:#111;font-weight:700}
+.w{max-width:1100px;margin:auto;padding:0 16px}h2{font-weight:900;margin:32px 0 12px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style></head><body>
+<style>header{position:sticky;top:0;background:#0e0f12ee;border-bottom:1px solid var(--line);z-index:2}header .w{display:flex;gap:10px;align-items:center;padding-block:10px;flex-wrap:wrap}.logo{font:italic 900 26px Cairo;direction:ltr}.logo b{color:var(--ac)}#q{flex:1;min-width:150px}
+.hero{background:repeating-linear-gradient(115deg,transparent 0 60px,#ff5a1f14 60px 90px);padding:48px 0;border-bottom:1px solid var(--line)}.hero h1{font-size:clamp(30px,7vw,56px);font-weight:900;line-height:1.3}.hero p{color:var(--mu);margin:8px 0 18px}.hero a{display:inline-block;background:var(--ac);color:#111;padding:10px 22px;border-radius:10px;font-weight:700;text-decoration:none}</style>
+<header><div class="w"><div class="logo">T<b>_</b>Turboo</div><input id="q" type="search" placeholder="دوّر على سبويلر، مراية، كفر..." aria-label="بحث"><button class="pr" id="openCart">السلة (<span id="count">0</span>)</button></div></header>
+<section class="hero"><div class="w"><h1>عربيتك تستاهل<br>شكل أشيك</h1><p>سبويلرات، مرايات، وكفرات مرايات. اختار ماركة عربيتك واللون واطلب.</p><a href="#shop">اتفرج على المنتجات</a></div></section>
+<style>.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chip[aria-pressed=true]{background:var(--tx);color:#111}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}.card svg{width:100%;height:130px;background:#22252d;border-radius:10px}.price{color:var(--ac);font-weight:900;font-size:20px}.card small,.note{color:var(--mu)}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}</style>
+<main class="w" id="shop"><h2>المنتجات</h2><p class="note">أسعار ومنتجات تجريبية لحد ما تتحط الحقيقية.</p>
+<div class="bar"><select id="make" aria-label="ماركة العربية"></select><span id="cats"></span><select id="sort" aria-label="ترتيب"><option value="">الترتيب العادي</option><option value="up">الأرخص الأول</option><option value="down">الأغلى الأول</option></select></div><div class="grid" id="grid"></div>
+<h2>إزاي تطلب؟</h2><p>١. اختار المنتج واللون وماركة العربية. ٢. ضيفه للسلة. ٣. اكتب بياناتك وطريقة الدفع. ٤. ابعت ملخص الطلب للمحل عشان يأكده.</p>
+<h2>أسئلة بتتسأل</h2><details><summary>هيركب على عربيتي؟</summary>ابعت موديل العربية وسنة الصنع في خانة الملاحظات، ونتأكد قبل الشحن.</details><details><summary>التركيب والضمان والاسترجاع؟</summary>بيتحددوا من المحل وقت تأكيد الطلب.</details><br><br></main>
+<style>dialog{margin:auto;width:min(520px,94vw);max-height:90vh;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:16px;padding:18px}dialog::backdrop{background:#000a}.item{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}.item span{flex:1}form{display:grid;gap:8px;margin-top:12px}#out{display:none;white-space:pre-wrap;background:var(--card);padding:12px;border-radius:10px;margin-top:12px}</style>
+<dialog id="cart"><div class="item"><span><b>السلة</b></span><button id="close">إغلاق</button></div><p id="added" role="status" style="color:#4ade80;font-weight:700"></p><div id="items"></div><p class="price" id="total"></p>
+<div class="row"><button type="button" id="more">كمل تسوق</button><button type="button" class="pr" id="go">كمل الطلب</button></div><form id="order"><input id="name" required placeholder="الاسم"><input id="phone" required type="tel" pattern="01[0-9]{9}" placeholder="رقم الموبايل (01xxxxxxxxx)"><select id="gov" aria-label="المحافظة"><option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>محافظة تانية</option></select><textarea id="addr" required placeholder="العنوان بالتفصيل"></textarea><textarea id="notes" placeholder="موديل العربية وسنة الصنع"></textarea>
+<select id="pay" aria-label="طريقة الدفع"><option>الدفع عند الاستلام</option><option>InstaPay (بيانات التحويل بعد التأكيد)</option><option>محفظة موبايل (بيانات التحويل بعد التأكيد)</option></select><button class="pr">جهّز الطلب</button></form>
+<div id="out"></div><button id="copy" hidden>انسخ الطلب</button> <a id="wa" hidden target="_blank" rel="noopener" style="color:var(--ac)">ابعته على واتساب</a><p class="note" id="msg"></p></dialog>
+<script>
+const WHATSAPP=""; // رقم المحل بالشكل 201xxxxxxxxx
+const P=[["سبويلر شنطة رياضي","سبويلر",1450,"sp"],["سبويلر سقف","سبويلر",1900,"sp"],["سبويلر ليب صغير","سبويلر",750,"sp"],["مراية جانبية بإشارة","مرايات",1200,"mi"],["مراية جانبية كهربا","مرايات",1650,"mi"],["مراية داخلية ضد الزغللة","مرايات",600,"mi"],["كفر مراية كربون لوك","كفر مرايات",450,"co"],["كفر مراية أسود لامع","كفر مرايات",350,"co"],["كفر مراية ستايل رياضي","كفر مرايات",520,"co"]];
+const M={"BMW":"بي ام دبليو BM","Mercedes":"مرسيدس","Mazda":"مازدا","Toyota":"تويوتا","Hyundai":"هيونداي","Kia":"كيا","Nissan":"نيسان","Chevrolet":"شيفروليه","Fiat":"فيات","Peugeot":"بيجو"};
+// توافق تجريبي: غيّره حسب المخزون الحقيقي
+[["BMW","Mercedes","Mazda"],["Hyundai","Kia","Nissan"],["Mazda","Toyota","Hyundai"],["BMW","Mercedes","Toyota"],["Kia","Hyundai","Chevrolet"],["BMW","Mazda","Toyota","Nissan"],["BMW","Mercedes"],["Mazda","Kia","Hyundai","Chevrolet"],["BMW","Toyota","Nissan","Mazda"]].forEach((m,i)=>P[i].push(m));
+const art={sp:'<path d="M20 70Q100 35 180 60L175 74Q100 55 28 84Z" fill="C"/><path d="M55 70l-6 30h12l8-33M140 62l6 36h12l-8-34" fill="C"/>',mi:'<path d="M45 35Q150 20 165 55Q165 95 120 95H60Z" fill="C"/><path d="M58 45Q135 35 150 58Q148 82 115 84H68Z" fill="#7fa8c9"/><path d="M45 70L20 95h30l20-10z" fill="C"/>',co:'<path d="M30 80Q45 25 120 30Q180 38 175 70Q120 68 30 80Z" fill="C"/><path d="M55 62Q90 38 150 45" stroke="#fff6" stroke-width="4" fill="none"/>'};
+const col={"أسود":"#0b0b0d","أبيض":"#e8e8e4","أحمر":"#c92a2a","فضي":"#a7adb5"};
+const $=i=>document.getElementById(i),money=n=>n.toLocaleString("ar-EG")+" ج.م",svg=(t,c)=>`<svg viewBox="0 0 200 120" stroke="#9a9daa" stroke-width="1.5">${art[t].replaceAll("C",col[c])}</svg>`;
+let cat="الكل",cart=[];try{cart=JSON.parse(localStorage.turbina||"[]")}catch{}
+$("cats").innerHTML=["الكل","سبويلر","مرايات","كفر مرايات"].map(c=>`<button class="chip" data-c="${c}">${c}</button>`).join(" ");
+function show(){const q=$("q").value.trim().toLowerCase(),s=$("sort").value,mk=$("make").value;let l=P.map((p,i)=>[...p,i]).filter(p=>(cat=="الكل"||p[1]==cat)&&(!mk||p[4].includes(mk))&&q.split(/\s+/).every(w=>(p[0]+" "+p[1]+" "+p[4].map(m=>m+" "+M[m]).join(" ")).toLowerCase().includes(w)));if(s)l.sort((a,b)=>s=="up"?a[2]-b[2]:b[2]-a[2]);
+document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==cat));
+$("grid").innerHTML=l.map(([n,c,pr,t,ms,i])=>`<article class="card" data-i="${i}">${svg(t,"أسود")}<b>${n}</b><small>${c}</small><span class="price">${money(pr)}</span><div class="row"><select class="co" aria-label="اللون">${Object.keys(col).map(x=>`<option>${x}</option>`).join("")}</select><select class="car" aria-label="ماركة العربية">${(mk?[mk]:ms).map(m=>`<option>${m}</option>`).join("")}</select></div><button class="pr add">ضيف للسلة</button></article>`).join("")||`<p>${mk?"للأسف مفيش حاجة متاحة لـ "+mk+" حسب اختيارك دلوقتي.":"مفيش نتيجة، جرّب كلمة تانية."}</p>`}
+function draw(){$("count").textContent=cart.reduce((a,x)=>a+x.n,0);$("items").innerHTML=cart.map((x,k)=>`<div class="item"><span>${P[x.i][0]}<br><small>${x.c}، ${x.car}</small></span><button data-k="${k}" data-d="-1">−</button>${x.n}<button data-k="${k}" data-d="1">+</button></div>`).join("")||"<p>السلة فاضية.</p>";
+$("total").textContent=cart.length?"الإجمالي: "+money(total())+" + الشحن":"";$("out").style.display="none";$("copy").hidden=$("wa").hidden=true;$("msg").textContent="";try{localStorage.turbina=JSON.stringify(cart)}catch{}}
+const total=()=>cart.reduce((a,x)=>a+P[x.i][2]*x.n,0);
+$("grid").onclick=e=>{const b=e.target.closest(".add");if(!b)return;const a=b.closest("article"),i=+a.dataset.i,c=a.querySelector(".co").value,car=a.querySelector(".car").value,f=cart.find(x=>x.i==i&&x.c==c&&x.car==car);f?f.n++:cart.push({i,c,car,n:1});draw();$("added").textContent=`✓ اتضاف للسلة: ${P[i][0]} (${c}، ${car})`;$("cart").showModal();$("cart").scrollTop=0};
+$("grid").onchange=e=>{if(e.target.className=="co"){const a=e.target.closest("article");a.querySelector("svg").outerHTML=svg(P[a.dataset.i][3],e.target.value)}};
+$("items").onclick=e=>{const k=e.target.dataset.k;if(k===undefined)return;cart[k].n+=+e.target.dataset.d;if(cart[k].n<1)cart.splice(k,1);draw()};
+$("cats").onclick=e=>{if(e.target.dataset.c){cat=e.target.dataset.c;show()}};
+$("q").oninput=()=>{show();$("shop").scrollIntoView()};$("sort").onchange=show;$("make").onchange=show;
+$("openCart").onclick=()=>{$("added").textContent="";$("cart").showModal()};$("more").onclick=()=>$("cart").close();$("go").onclick=()=>{$("order").scrollIntoView();$("name").focus()};$("close").onclick=()=>$("cart").close();
+$("order").onsubmit=e=>{e.preventDefault();if(!cart.length){$("msg").textContent="ضيف منتج الأول.";return}
+const t="طلب T_Turboo\n"+cart.map(x=>`- ${P[x.i][0]} (${x.c}، ${x.car}) × ${x.n}`).join("\n")+`\nالإجمالي: ${money(total())} + الشحن\n${$("name").value} - ${$("phone").value}\n${$("gov").value}: ${$("addr").value}\n${$("notes").value}\nالدفع: ${$("pay").value}`;
+$("out").textContent=t;$("out").style.display="block";$("copy").hidden=false;$("msg").textContent="الطلب لسه متبعتش. انسخه وابعته للمحل.";if(WHATSAPP){$("wa").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(t);$("wa").hidden=false}};
+$("copy").onclick=()=>navigator.clipboard.writeText($("out").textContent).then(()=>$("msg").textContent="اتنسخ.").catch(()=>$("msg").textContent="علّم على النص وانسخه.");
+$("make").innerHTML='<option value="">كل العربيات</option>'+Object.keys(M).map(m=>`<option value="${m}">${m}</option>`).join("");
+show();draw();
+const F=["make","q","name","phone","gov","addr","notes","pay"];window.claude?.hot?.snapshot(()=>Object.fromEntries(F.map(i=>[i,$(i).value])));
+window.claude?.hot?.ready?.(d=>{F.forEach(i=>d?.[i]!=null&&($(i).value=d[i]));show()});
+</script></body></html>
